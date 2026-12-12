@@ -164,11 +164,13 @@ app.post('/api/contact', async (req, res) => {
       }
     }
 
-    if (!transporter) {
-      return res.status(503).json({
-        error: 'Mail service is not configured yet. Add your Gmail App Password to EMAIL_PASS in BACKEND/.env.',
-      });
-    }
+   if (!transporter) {
+  console.log('✅ Contact message saved. Email notifications are disabled.');
+
+  return res.status(201).json({
+    message: 'Your message has been received successfully!',
+  });
+}
 
     await Promise.all([
       transporter.sendMail({
